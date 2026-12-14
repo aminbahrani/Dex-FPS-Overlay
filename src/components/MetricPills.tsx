@@ -1,12 +1,8 @@
 import type { Availability, DriverState, Metrics } from '../types';
 
 const PILLS: [keyof Metrics, string][] = [
-  ['fps', 'FPS'],
-  ['graph', 'Gráfico de frametime'],
-  ['gpuUse', 'GPU uso'],
-  ['gpuTemp', 'GPU temp.'],
-  ['cpuUse', 'CPU uso'],
-  ['cpuTemp', 'CPU temp.'],
+  ['fps', 'FPS'], ['graph', 'Frametime graph'], ['gpuUse', 'GPU usage'],
+  ['gpuTemp', 'GPU temp.'], ['cpuUse', 'CPU usage'], ['cpuTemp', 'CPU temp.'],
 ];
 
 /** The frametime graph comes from the same frame capture as FPS. */
