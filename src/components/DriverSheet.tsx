@@ -16,40 +16,42 @@ export function DriverSheet({ driver, onInstall, onClose }: Props) {
           <>
             <div class="sheet-installing">
               <span class="spinner" />
-              <span class="sheet-title">Instalando PawnIO…</span>
+              <span class="sheet-title">Installing PawnIO…</span>
             </div>
-            <span class="sheet-text">Se o Windows pedir permissão, clique em “Sim”. Não feche esta janela.</span>
+            <span class="sheet-text">
+              If Windows asks for permission, click "Yes". Do not close this window.
+            </span>
             <div class="progress">
               <div class="progress-bar" />
             </div>
           </>
         ) : driver === 'failed' ? (
           <>
-            <span class="sheet-title err">Não foi possível instalar o driver</span>
+            <span class="sheet-title err">Failed to install driver</span>
             <span class="sheet-text">
-              A permissão de administrador foi negada ou a instalação foi bloqueada pelo antivírus. As outras métricas continuam funcionando.
+              Administrator permission was denied or the installation was blocked by your antivirus. Other metrics will continue to work normally.
             </span>
             <div class="sheet-actions">
               <button class="btn-secondary" onClick={onClose}>
-                Agora não
+                Not now
               </button>
               <button class="btn-primary" onClick={onInstall}>
-                Tentar de novo
+                Try again
               </button>
             </div>
           </>
         ) : (
           <>
-            <span class="sheet-title">Temperatura da CPU precisa de um driver</span>
+            <span class="sheet-title">CPU temperature requires a driver</span>
             <span class="sheet-text">
-              Para ler o sensor da CPU, o app usa o PawnIO — um driver gratuito e assinado digitalmente. A instalação leva poucos segundos e o Windows vai pedir permissão de administrador.
+              To read the CPU sensor, the app uses PawnIO — a free, digitally signed driver. Installation takes just a few seconds, and Windows will ask for administrator permission.
             </span>
             <div class="sheet-actions">
               <button class="btn-secondary" onClick={onClose}>
-                Agora não
+                Not now
               </button>
               <button class="btn-primary" onClick={onInstall}>
-                Instalar
+                Install
               </button>
             </div>
           </>
