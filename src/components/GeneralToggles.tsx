@@ -1,30 +1,19 @@
 import type { Settings } from '../types';
-
 type General = Settings['general'];
-
 const ROWS: [keyof General, string][] = [
-  ['startup', 'Iniciar com o Windows'],
-  ['minimized', 'Abrir minimizado na bandeja'],
-  ['autoShow', 'Mostrar overlay sozinho ao abrir um jogo'],
-  ['hideOutsideGame', 'Esconder fora do jogo'],
+  ['startup', 'Start with Windows'],
+  ['minimized', 'Open minimized to tray'],
+  ['autoShow', 'Auto-show overlay when a game opens'],
+  ['hideOutsideGame', 'Hide outside game'],
 ];
-
-interface Props {
-  general: General;
-  onToggle(k: keyof General): void;
-}
-
-/** "Geral": four switches; the whole row is clickable. */
-export function GeneralToggles({ general, onToggle }: Props) {
+export function GeneralToggles({ general, onToggle }: { general: General; onToggle(k: keyof General): void }) {
   return (
     <div class="general">
-      <span class="section-label">Geral</span>
+      <span class="section-label">General</span>
       {ROWS.map(([k, label]) => (
         <div key={k} class={general[k] ? 'toggle-row on' : 'toggle-row'} role="switch" aria-checked={general[k]} onClick={() => onToggle(k)}>
           <span class="toggle-label">{label}</span>
-          <span class="switch">
-            <span class="switch-knob" />
-          </span>
+          <span class="switch"><span class="switch-knob" /></span>
         </div>
       ))}
     </div>
