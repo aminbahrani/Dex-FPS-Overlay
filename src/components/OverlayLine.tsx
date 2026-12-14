@@ -46,7 +46,7 @@ export function OverlayLine({ show, sample: s, opacity }: OverlayProps) {
           <span>{fmtPair(show.cpuUse, s.cpuUse, show.cpuTemp, s.cpuTemp, 'line')}</span>
         </span>
       )}
-      {!show.fps && !show.graph && !gpu && !cpu && <span class="ovl-none">Nenhuma métrica</span>}
+      {!show.fps && !show.graph && !gpu && !cpu && <span class="ovl-none">No metrics</span>}
     </div>
   );
 }
