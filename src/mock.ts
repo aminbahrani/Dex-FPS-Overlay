@@ -16,10 +16,13 @@ const DEFAULT_SETTINGS: Settings = {
   shortcut: ['Ctrl', 'Shift', 'O'],
   general: { startup: true, minimized: true, autoShow: true, hideOutsideGame: true },
   gameRules: { games: [], notGames: [] },
+  theme: 'dark',
+  accentColor: '#a855f7',
+  fontFamily: "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif",
 };
 
 // Same texts as crates/engine/src/model.rs and hotkey.rs.
-const REASON_NO_GPU_TEMP = 'Esta GPU não informa a temperatura.';
+const REASON_NO_GPU_TEMP = 'This GPU does not report temperature.';
 const KNOWN_CONFLICTS: Record<string, string> = {
   'Ctrl+Shift+M': 'Discord',
   'Alt+Z': 'NVIDIA App',
@@ -86,7 +89,7 @@ export function createMock(q: URLSearchParams): Api {
   const waiting = q.get('waiting') === '1';
   const st: AppState = {
     settings: structuredClone(DEFAULT_SETTINGS),
-    // Visible, so the screen matches the prototype's initial "Overlay ativo".
+    // Visible, so the screen matches the prototype's initial "Overlay active".
     status: {
       overlayVisible: true,
       overlayWaiting: false,
@@ -101,7 +104,7 @@ export function createMock(q: URLSearchParams): Api {
       cpuTemp: { state: 'ok' },
     },
     driver: driverParam === 'failed' || driverParam === 'installed' ? driverParam : 'missing',
-    hotkeyError: q.get('hotkeyError') === '1' ? 'Ctrl + Shift + O já é usado por outro app. Escolha outra.' : null,
+    hotkeyError: q.get('hotkeyError') === '1' ? 'Ctrl + Shift + O is already used by another app. Choose another.' : null,
   };
   const installFails = q.get('installFails') === '1';
   // Only ?waiting=1 starts waiting; later changes recompute it (waitingNow).
@@ -162,7 +165,7 @@ export function createMock(q: URLSearchParams): Api {
     },
     async markNotGame() {
       const name = st.status.gameName;
-      if (name == null) throw 'Nenhum jogo detectado.';
+      if (name == null) throw 'No game detected.';
       const path = fakePath(name);
       const { games, notGames } = st.settings.gameRules;
       st.settings = { ...st.settings, gameRules: { games: without(games, path), notGames: [...without(notGames, path), path] } };
@@ -174,7 +177,7 @@ export function createMock(q: URLSearchParams): Api {
     },
     async markGame() {
       const name = st.status.lastAppName;
-      if (name == null) throw 'Nenhum app para marcar.';
+      if (name == null) throw 'No app to mark.';
       const path = fakePath(name);
       const { games, notGames } = st.settings.gameRules;
       st.settings = { ...st.settings, gameRules: { games: [...without(games, path), path], notGames: without(notGames, path) } };
@@ -191,10 +194,10 @@ export function createMock(q: URLSearchParams): Api {
     async endHotkeyCapture() {},
     async trySetHotkey(combo) {
       if (!combo.some((k) => MODIFIERS.includes(k))) {
-        return { ok: false, error: 'Use pelo menos Ctrl, Alt ou Shift junto com a tecla.' };
+        return { ok: false, error: 'Use at least Ctrl, Alt, or Shift along with the key.' };
       }
       const app = KNOWN_CONFLICTS[combo.join('+')];
-      if (app) return { ok: false, error: `${combo.join(' + ')} já é usado por ${app}. Escolha outra.` };
+      if (app) return { ok: false, error: `${combo.join(' + ')} is already used by ${app}. Choose another.` };
       st.settings = { ...st.settings, shortcut: [...combo] };
       st.hotkeyError = null;
       emit('settings', st.settings);
